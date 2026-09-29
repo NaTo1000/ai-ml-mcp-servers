@@ -44,7 +44,8 @@
       "args": [],
       "env": {
         "HF_TOKEN": "your-hf-token",
-        "OPENAI_API_KEY": "optional"
+        "OPENAI_API_KEY": "optional",
+        "OPENAI_API_BASE": "optional"
       }
     },
     "train-hf": {
@@ -68,6 +69,30 @@
     },
     "metrics": {
       "command": "mcp-metrics",
+      "args": []
+    },
+    "tabular": {
+      "command": "mcp-tabular",
+      "args": []
+    },
+    "diffusion": {
+      "command": "mcp-diffusion",
+      "args": []
+    },
+    "code-intel": {
+      "command": "mcp-code-intel",
+      "args": []
+    },
+    "timeseries": {
+      "command": "mcp-timeseries",
+      "args": []
+    },
+    "graph": {
+      "command": "mcp-graph",
+      "args": []
+    },
+    "rl": {
+      "command": "mcp-rl",
       "args": []
     }
   }

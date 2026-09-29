@@ -2,10 +2,10 @@
 
 **Complete production suite of Model Context Protocol (MCP) servers** for every major AI/ML build type.
 
-> USB-C for AI agents — plug any LLM (Claude, Cursor, VS Code, Windsurf, Codex, etc.) into real ML tools, models, datasets, vector stores, training loops, multimodal pipelines, speech, tabular ML, diffusion, code intelligence, time-series, graphs, RL, and more.
+> USB-C for AI agents — plug any LLM (Claude, Cursor, VS Code, Windsurf, Codex, ChatGPT, Gemini CLI, etc.) into real ML tools, models, datasets, vector stores, training loops, multimodal pipelines, speech, tabular ML, diffusion, code intelligence, time-series, graphs, RL, and more.
 
 **GitHub:** https://github.com/NaTo1000/ai-ml-mcp-servers  
-**Hugging Face:** https://huggingface.co/NaTo1000/ai-ml-mcp-servers (Space / source mirror)  
+**Hugging Face:** push with `python scripts/push_to_hf.py` → `NaTo1000/ai-ml-mcp-servers`  
 **Author:** NaTo1000 (BPB BLUEPRINTBOT PTY LTD) — Melbourne · infinite2025.com
 
 ---
@@ -41,7 +41,9 @@ mcp-graph
 mcp-rl
 ```
 
-Claude Desktop / Cursor / VS Code example → `configs/claude_desktop_config.example.json`
+Claude Desktop / Cursor / VS Code → `configs/claude_desktop_config.example.json`
+
+Full catalog → **[TOOLSETS.md](TOOLSETS.md)**
 
 ---
 
@@ -65,7 +67,6 @@ Claude Desktop / Cursor / VS Code example → `configs/claude_desktop_config.exa
 | Tool Set | Entry Point | Key Tools |
 |----------|-------------|-----------|
 | **Text Analysis** | `mcp-nlp-text` | `classify_text`, `extract_entities`, `sentiment_analysis`, `summarize`, `extract_keywords`, `translate`, `zero_shot_classify` |
-| **Embeddings** | `mcp-nlp-embed` | (see above) |
 
 ### 4. Computer Vision
 | Tool Set | Entry Point | Key Tools |
@@ -136,6 +137,7 @@ Claude Desktop / Cursor / VS Code example → `configs/claude_desktop_config.exa
 ### 17. Supporting / Cross-Cutting (recommended)
 - Official MCP reference: Filesystem, Git, GitHub, Postgres, Time, Memory, Fetch, Sequential Thinking
 - Browser automation, web search, Slack, Notion, Sentry, Docker, Kubernetes, AWS/Azure MCP servers
+- Official HF MCP: https://huggingface.co/mcp
 
 ---
 
@@ -148,7 +150,7 @@ Claude Desktop / Cursor / VS Code example → `configs/claude_desktop_config.exa
 | **Cloud Agent** | `mcp-infer-api` + `mcp-agent-tools` + `mcp-hf-hub` |
 | **Fine-Tune / LoRA / PEFT** | `mcp-train-hf` + `mcp-data-prep` + `mcp-metrics` + `mcp-hf-hub` |
 | **Computer Vision App** | `mcp-cv-vision` + `mcp-cv-ocr` + `mcp-mm-vlm` |
-| **Speech / Voice Agent** | `mcp-audio-speech` + `mcp-infer-api` (TTS) |
+| **Speech / Voice Agent** | `mcp-audio-speech` + `mcp-infer-api` |
 | **Multimodal Agent** | `mcp-mm-vlm` + `mcp-cv-vision` + `mcp-nlp-text` + `mcp-agent-tools` |
 | **Tabular / AutoML** | `mcp-tabular` + `mcp-data-prep` + `mcp-metrics` |
 | **Image Generation** | `mcp-diffusion` + `mcp-hf-hub` + `mcp-cv-vision` |
@@ -186,6 +188,8 @@ ai-ml-mcp-servers/
 │   └── claude_desktop_config.example.json
 ├── scripts/
 │   └── push_to_hf.py
+├── app.py            # Gradio MCP Space entry
+├── TOOLSETS.md       # Full catalog
 ├── pyproject.toml
 └── README.md
 ```
@@ -201,14 +205,15 @@ export HF_TOKEN=hf_...
 python scripts/push_to_hf.py   # creates/updates NaTo1000/ai-ml-mcp-servers
 ```
 
-Or:
+Or set:
 
 ```bash
-huggingface-cli repo create ai-ml-mcp-servers --type space --private false
-# then upload via the script or git remote
+HF_REPO_ID=NaTo1000/ai-ml-mcp-servers HF_REPO_TYPE=space python scripts/push_to_hf.py
 ```
 
 Compatible with the official Hugging Face MCP server: https://huggingface.co/mcp
+
+For a Gradio Space with MCP badge, use `app.py` + `requirements-space.txt` and set Space SDK to Gradio.
 
 ---
 
