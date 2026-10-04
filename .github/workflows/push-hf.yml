@@ -1,0 +1,44 @@
+name: Push suite to Hugging Face
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_type:
+        description: Hugging Face repo type
+        required: true
+        default: space
+        type: choice
+        options:
+          - space
+          - model
+          - dataset
+      repo_id:
+        description: Target repo id
+        required: true
+        default: NaTo1000/ai-ml-mcp-servers
+        type: string
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ github.event.inputs.repo_id || 'NaTo1000/ai-ml-mcp-servers' }}
+          HF_REPO_TYPE: ${{ github.event.inputs.repo_type || 'space' }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN secret is missing. Add a write token at Settings → Secrets → Actions."
+            exit 1
+          fi
+          pip install -q huggingface_hub
+          python scripts/push_to_hf.py
